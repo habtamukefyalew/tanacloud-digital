@@ -1,0 +1,151 @@
+﻿<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TanaCloud Digital — የሶፍትዌር፣ ድረ-ገጽ እና የቴሌግራም ቦት አገልግሎት</title>
+<style>
+  * { box-sizing: border-box; font-family: "Segoe UI", system-ui, sans-serif; }
+  body { margin: 0; background: #0f172a; color: #f8fafc; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 28px; background: rgba(15,23,42,0.95); border-bottom: 1px solid #1e293b; position: sticky; top: 0; z-index: 100; }
+  .logo { font-size: 21px; font-weight: 800; color: #38bdf8; }
+  .nav a, .nav button { color: #e2e8f0; text-decoration: none; margin-left: 16px; font-weight: 600; font-size: 14px; background: none; border: none; cursor: pointer; }
+  .hero { text-align: center; padding: 56px 20px 44px; background: radial-gradient(circle at top, #0369a1 0%, #0f172a 70%); }
+  .hero h1 { font-size: 30px; margin: 0 0 12px; line-height: 1.3; }
+  .hero p { max-width: 680px; margin: 0 auto 24px; color: #cbd5e1; font-size: 15.5px; line-height: 1.6; }
+  .cta-btn { background: #0284c7; color: #fff; padding: 13px 26px; border-radius: 10px; font-weight: 700; text-decoration: none; display: inline-block; font-size: 15px; }
+  .section { max-width: 1140px; margin: 0 auto; padding: 34px 20px; }
+  .sec-title { text-align: center; font-size: 23px; margin-bottom: 22px; color: #38bdf8; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+  .card { background: #1e293b; border: 1px solid #334155; padding: 22px; border-radius: 14px; }
+  .card h3 { margin: 0 0 8px; color: #38bdf8; font-size: 17.5px; }
+  .card p { color: #cbd5e1; font-size: 13.8px; line-height: 1.6; }
+  .price { font-size: 19px; font-weight: 800; color: #34d399; margin: 12px 0; }
+  .demo-link { display: inline-block; margin-top: 8px; color: #38bdf8; font-weight: 700; text-decoration: none; font-size: 13.5px; }
+  .order-box { background: #1e293b; border: 1.5px solid #0284c7; padding: 26px; border-radius: 16px; max-width: 620px; margin: 0 auto; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #e2e8f0; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 11px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 14px; }
+  .submit-btn { width: 100%; background: #10b981; color: #fff; border: none; padding: 13px; border-radius: 8px; font-weight: 800; font-size: 15px; cursor: pointer; }
+  .footer { text-align: center; padding: 24px; border-top: 1px solid #1e293b; color: #94a3b8; font-size: 13.5px; margin-top: 28px; }
+  #adminModal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 999; padding: 20px; overflow: auto; }
+  .admin-panel { background: #1e293b; max-width: 900px; margin: 30px auto; padding: 24px; border-radius: 14px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 13.5px; }
+  th { background: #0284c7; color: #fff; padding: 10px; text-align: left; }
+  td { padding: 9px 10px; border-bottom: 1px solid #334155; }
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="logo">⚡ TanaCloud Digital</div>
+  <div>
+    <a href="#services">አገልግሎቶች</a>
+    <a href="#order">ይዘዙ</a>
+    <button type="button" onclick="openAdmin()">🔐 Admin</button>
+  </div>
+</div>
+
+<div class="hero">
+  <h1>ንግድዎን በ 24 ሰዓት ውስጥ ወደ ዘመናዊ ዲጂታል ሲስተም ያሳድጉ!</h1>
+  <p>ለፋርማሲዎች፣ ክሊኒኮች፣ ሆቴሎች፣ ትምህርት ቤቶች እና የንግድ ድርጅቶች ዘመናዊ የአስተዳደር ሲስተም (POS/HRMS)፣ ድረ-ገጽ (Website) እና የቴሌግራም ማዘዣ ቦት እንገነባለን።</p>
+  <a href="#order" class="cta-btn">🚀 አሁኑኑ ፕሮጀክትዎን ይዘዙ (ስልክ፡ 0918370953)</a>
+</div>
+
+<div class="section" id="services">
+  <h2 class="sec-title">💼 የምንሰጣቸው ዲጂታል አገልግሎቶች</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>💊 የፋርማሲ እና ክሊኒክ POS ሲስተም</h3>
+      <p>የመድኃኒት ክምችት፣ የExpiry Date ማስጠንቀቂያ፣ የሽያጭ ደረሰኝ ማተሚያ፣ የታካሚ መዝገብ እና የዕለት ትርፍ ሪፖርት።</p>
+      <div class="price">ከ 15,000 ብር ጀምሮ</div>
+      <a class="demo-link" href="https://onrender.com" target="_blank">🔗 Live Demo ይሞክሩ →</a>
+    </div>
+    <div class="card">
+      <h3>🏢 የሰው ኃይል እና ደመወዝ (HRMS & Payroll)</h3>
+      <p>የሰራተኞች መዝገብ፣ የዕለት ሰዓት መቆጣጠሪያ፣ የኢትዮጵያ የገቢ ግብር እና የጡረታ (7%/11%) ደመወዝ ስሌት።</p>
+      <div class="price">ከ 25,000 ብር ጀምሮ</div>
+      <a class="demo-link" href="https://onrender.com" target="_blank">🔗 Live Demo ይሞክሩ →</a>
+    </div>
+    <div class="card">
+      <h3>🌐 የድርጅት ድረ-ገጽ (Business Website)</h3>
+      <p>ለሆቴሎች፣ ኮሌጆች፣ ኩባንያዎች እና ኤጀንሲዎች በስልክ እና በኮምፒውተር በፍጥነት የሚከፈት ዘመናዊ ድረ-ገጽ።</p>
+      <div class="price">ከ 8,000 ብር ጀምሮ</div>
+    </div>
+    <div class="card">
+      <h3>🤖 የቴሌግራም ሽያጭ እና ደንበኛ ቦት</h3>
+      <p>ደንበኞች በቴሌግራም ገብተው ምርት እንዲያዙ፣ ዋጋ እንዲጠይቁ እና በራሱ መልስ የሚሰጥ ዘመናዊ ቦት።</p>
+      <div class="price">ከ 5,000 ብር ጀምሮ</div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="order">
+  <h2 class="sec-title">📩 ቀጥታ ትዕዛዝ መላኪያ (Order Now)</h2>
+  <div class="order-box">
+    <div class="form-group"><label>የእርስዎ ሙሉ ስም *</label><input type="text" id="oName" placeholder="ለምሳሌ፡ አቶ ዳዊት ከበደ"></div>
+    <div class="form-group"><label>የድርጅቱ ስም (ካለ)</label><input type="text" id="oBiz" placeholder="ለምሳሌ፡ ጣና ሆቴል / ፋርማሲ"></div>
+    <div class="form-group"><label>ስልክ ቁጥር *</label><input type="text" id="oPhone" placeholder="09..."></div>
+    <div class="form-group"><label>የሚፈልጉት አገልግሎት</label>
+      <select id="oService">
+        <option value="Pharmacy & Clinic POS">የፋርማሲ እና ክሊኒክ POS ሲስተም</option>
+        <option value="HRMS & Payroll System">የሰው ኃይል እና ደመወዝ (HRMS) ሲስተም</option>
+        <option value="Business Website">የድርጅት ድረ-ገጽ (Website)</option>
+        <option value="Telegram Order Bot">የቴሌግራም ሽያጭ ቦት (Telegram Bot)</option>
+        <option value="Custom Software">ሌላ ልዩ ሶፍትዌር</option>
+      </select>
+    </div>
+    <div class="form-group"><label>ተጨማሪ መልዕክት (Optional)</label><textarea id="oNotes" rows="3" placeholder="የሚፈልጉትን ዝርዝር እዚህ ይጻፉ..."></textarea></div>
+    <button type="button" class="submit-btn" onclick="sendOrder()">✅ ትዕዛዜን ላክ (Submit Order)</button>
+    <div id="orderMsg" style="margin-top:12px;text-align:center;font-weight:700;color:#34d399;"></div>
+  </div>
+</div>
+
+<div id="adminModal">
+  <div class="admin-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="margin:0;color:#38bdf8;">📋 ከደንበኞች የመጡ ትዕዛዞች</h3>
+      <button type="button" onclick="document.getElementById('adminModal').style.display='none'" style="background:#dc2626;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;">ዝጋ</button>
+    </div>
+    <table><thead><tr><th>ቀን</th><th>ስም</th><th>ድርጅት</th><th>ስልክ</th><th>አገልግሎት</th><th>መልዕክት</th></tr></thead><tbody id="ordersBody"></tbody></table>
+  </div>
+</div>
+
+<div class="footer"><strong>TanaCloud Digital Solutions</strong> — ባህር ዳር፣ ኢትዮጵያ | ቀጥታ ስልክ & Telegram: <strong>0918370953</strong></div>
+
+<script>
+async function sendOrder() {
+  var payload = {
+    client_name: document.getElementById('oName').value,
+    business_name: document.getElementById('oBiz').value,
+    phone: document.getElementById('oPhone').value,
+    service_type: document.getElementById('oService').value,
+    notes: document.getElementById('oNotes').value
+  };
+  var res = await fetch('/api/orders', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload) });
+  if (!res.ok) { var e = await res.json(); alert(e.detail); return; }
+  document.getElementById('oName').value = '';
+  document.getElementById('oBiz').value = '';
+  document.getElementById('oPhone').value = '';
+document.getElementById('oNotes').value = '';
+document.getElementById('orderMsg').innerText = '✅ ትዕዛዝዎ በተሳካ ሁኔታ ደርሶናል! በቅርቡ በስልክዎ እናገኝዎታለን (0918370953)።';
+}
+async function openAdmin() {
+var u = prompt('Username:');
+if (!u) return;
+if (u.trim().toLowerCase() !== 'habtamu') { alert('Wrong user'); return; }
+var p = prompt('Password:');
+if (p !== 'tanacloud2019') { alert('Wrong password'); return; }
+var res = await fetch('/api/orders');
+var rows = await res.json();
+var tb = document.getElementById('ordersBody');
+tb.innerHTML = '';
+for (var i = 0; i < rows.length; i++) {
+var r = rows[i];
+tb.innerHTML += '' + r.created_at + '' + r.client_name + '' + r.business_name + '' + r.phone + '' + r.service_type + '' + r.notes + '';
+}
+document.getElementById('adminModal').style.display = 'block';
+}
+
+
+
