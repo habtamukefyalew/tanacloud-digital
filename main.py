@@ -34,7 +34,11 @@ class OrderIn(BaseModel):
     service_type: str
     notes: str = ""
 
-@app.api_route("/", methods=["GET", "HEAD"])
+@app.head("/")
+def head_root():
+    return Response(status_code=200)
+
+@app.get("/")
 def home():
     return FileResponse("static/index.html")
 
@@ -61,4 +65,5 @@ def list_orders():
     rows = conn.execute("SELECT * FROM orders ORDER BY id DESC").fetchall()
     conn.close()
     return [dict(r) for r in rows]
+
 
