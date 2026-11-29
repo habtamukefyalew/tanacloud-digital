@@ -34,8 +34,9 @@ class OrderIn(BaseModel):
     service_type: str
     notes: str = ""
 
+
 @app.head("/")
-def head_root():
+def uptime_ping():
     return Response(status_code=200)
 
 @app.get("/")
@@ -65,5 +66,6 @@ def list_orders():
     rows = conn.execute("SELECT * FROM orders ORDER BY id DESC").fetchall()
     conn.close()
     return [dict(r) for r in rows]
+
 
 
