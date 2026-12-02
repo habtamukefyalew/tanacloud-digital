@@ -77,7 +77,7 @@ import telebot
 from telebot import types
 
 BOT_TOKEN = os.getenv("BOT_TOKEN", "9011377093:AAF0dzLnFHzozgvwsRK46ENWgSn30mfj59c")
-ADMIN_ID = os.getenv("ADMIN_ID", "")
+ADMIN_ID = os.getenv("ADMIN_ID", "እዚህ_ጋር_የአንተን_Chat_ID_ቁጥር_አስገባ")
 
 if BOT_TOKEN:
     tg_bot = telebot.TeleBot(BOT_TOKEN)
@@ -93,7 +93,6 @@ if BOT_TOKEN:
         )
         text = (
             f"👋 *እንኳን ወደ TanaCloud Digital በደህና መጡ!*\n\n"
-            f"🆔 የእርስዎ Chat ID: `{message.chat.id}`\n\n"
             f"ከታች ያሉትን ቁልፎች በመጫን ሲስተሞቻችንን በቀጥታ ይሞክሩ ወይም ይዘዙ፦"
         )
         tg_bot.send_message(message.chat.id, text, parse_mode="Markdown", reply_markup=markup)
@@ -120,3 +119,4 @@ if BOT_TOKEN:
             print("Telegram Bot Error:", e)
 
     threading.Thread(target=start_tg_bot, daemon=True).start()
+
