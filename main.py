@@ -69,3 +69,54 @@ def list_orders():
 
 
 
+
+# --- TanaCloud Digital Telegram Bot Integration ---
+import os
+import threading
+import telebot
+from telebot import types
+
+BOT_TOKEN = os.getenv("BOT_TOKEN", "9011377093:AAF0dzLnFHzozgvwsRK46ENWgSn30mfj59c")
+ADMIN_ID = os.getenv("ADMIN_ID", "")
+
+if BOT_TOKEN:
+    tg_bot = telebot.TeleBot(BOT_TOKEN)
+
+    @tg_bot.message_handler(commands=['start', 'menu'])
+    def tg_welcome(message):
+        markup = types.InlineKeyboardMarkup(row_width=1)
+        markup.add(
+            types.InlineKeyboardButton("🌐 TanaCloud Digital ክፈት", web_app=types.WebAppInfo(url="https://tanacloud-digital.onrender.com")),
+            types.InlineKeyboardButton("💊 Pharmacy & Clinic POS (Demo)", url="https://pharmacy-clinic-system.onrender.com"),
+            types.InlineKeyboardButton("👥 HRMS & Payroll (Demo)", url="https://hrms-project-75ji.onrender.com"),
+            types.InlineKeyboardButton("📝 ሲስተም ይዘዙ (Order Now)", callback_data="tg_order")
+        )
+        text = (
+            f"👋 *እንኳን ወደ TanaCloud Digital በደህና መጡ!*\n\n"
+            f"🆔 የእርስዎ Chat ID: `{message.chat.id}`\n\n"
+            f"ከታች ያሉትን ቁልፎች በመጫን ሲስተሞቻችንን በቀጥታ ይሞክሩ ወይም ይዘዙ፦"
+        )
+        tg_bot.send_message(message.chat.id, text, parse_mode="Markdown", reply_markup=markup)
+
+    @tg_bot.callback_query_handler(func=lambda call: call.data == "tg_order")
+    def tg_ask_order(call):
+        msg = tg_bot.send_message(call.message.chat.id, "📞 እባክዎ የድርጅትዎን ስም፣ የሚፈልጉትን ሲስተም እና ስልክ ቁጥርዎን ይጻፉልን፦")
+        tg_bot.register_next_step_handler(msg, tg_forward_order)
+
+    def tg_forward_order(message):
+        user = message.from_user
+        lead = f"🔔 *አዲስ ትዕዛዝ (Telegram Bot)*\n👤 {user.first_name} (@{user.username or 'N/A'})\n📝 {message.text}"
+        if ADMIN_ID:
+            try:
+                tg_bot.send_message(ADMIN_ID, lead, parse_mode="Markdown")
+            except Exception:
+                pass
+        tg_bot.send_message(message.chat.id, "✅ እናመሰግናለን! መልዕክትዎ ደርሶናል፤ በቅርቡ በ 0918370953 እንደውልልዎታለን።")
+
+    def start_tg_bot():
+        try:
+            tg_bot.infinity_polling(skip_pending=True)
+        except Exception as e:
+            print("Telegram Bot Error:", e)
+
+    threading.Thread(target=start_tg_bot, daemon=True).start()
