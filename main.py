@@ -179,3 +179,23 @@ if BOT_TOKEN:
             print("Telegram Bot Error:", e)
 
     threading.Thread(target=start_tg_bot, daemon=True).start()
+
+
+# --- Google Search Console SEO (robots.txt & sitemap.xml) ---
+from fastapi.responses import Response
+
+@app.get("/robots.txt", include_in_schema=False)
+def robots_txt():
+    content = "User-agent: *\nAllow: /\nSitemap: https://onrender.com\n"
+    return Response(content=content, media_type="text/plain")
+
+@app.get("/sitemap.xml", include_in_schema=False)
+def sitemap_xml():
+    xml = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://sitemaps.org">
+  <url>
+    <loc>https://onrender.com</loc>
+    <priority>1.0</priority>
+  </url>
+</urlset>"""
+    return Response(content=xml, media_type="application/xml")
